@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAT Writing Coach｜學測英文作文自學教練</title>
+  <style>
+    :root {
+      --base-font: 16px;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+
+    html.font-sm { --base-font: 14px; }
+    html.font-md { --base-font: 16px; }
+    html.font-lg { --base-font: 18.5px; }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Strictly bold red for ALL transition words */
+    .transition-word {
+      color: #dc2626 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Highlighted learnable key expressions */
+    .key-expr {
+      font-weight: 700;
+      color: #1e293b;
+      background-color: #fef3c7;
+      padding: 0.05rem 0.3rem;
+      border-radius: 5px;
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      line-height: 1.2;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Font size switcher */
+    .font-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .font-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.65rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-btn:hover { color: var(--text); }
+    .font-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 12px;
+      padding: 0.55rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-sm {
+      padding: 0.4rem 0.78rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .btn-emerald:hover { background: #d1fae5; }
+
+    .btn-emerald-solid {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald-solid:hover { background: var(--emerald-hover); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger-soft:hover { background: #fee2e2; }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-danger-solid:hover { background: var(--danger-hover); }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 1.75rem; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-slate { background: var(--surface-soft); color: var(--text-muted); border-color: var(--border); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+
+    .hero-title {
+      margin: 0.75rem 0 0.5rem;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title { font-size: 1.85rem; }
+    }
+
+    .hero-desc {
+      margin: 0 0 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 660px;
+    }
+
+    /* Steps grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.7rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item h3 {
+      margin: 0 0 0.15rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Prompt bar */
+    .prompt-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+    }
+
+    @media (min-width: 640px) {
+      .prompt-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .prompt-bar-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .prompt-bar-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.78rem;
+      color: #4338ca;
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .prompt-preview {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* Textarea */
+    .input-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .json-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .json-textarea:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    .error-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.85rem;
+    }
+
+    .error-box strong { display: block; margin-bottom: 0.2rem; }
+
+    .action-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    @media (max-width: 520px) {
+      .action-row .btn { flex: 1 1 auto; }
+    }
+
+    /* Archive / My Essay Library */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0.15rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .archive-empty {
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+
+    .archive-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .archive-item:hover {
+      background: #fff;
+      border-color: var(--primary-border);
+    }
+
+    @media (min-width: 640px) {
+      .archive-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .archive-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .archive-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .archive-sub {
+      margin: 0.25rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+    }
+
+    .archive-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Study View Tabs */
+    .topic-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .topic-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+      padding: 0.5rem 0;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(6px);
+    }
+
+    .tabs-inner {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sentence progress & pills */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin: 0.65rem 0 0.9rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .sentence-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sentence-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .sentence-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 4 Sentence analysis cards */
+    .sentence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .s-card {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .s-card.orig { background: #f8fafc; border-left: 4px solid #64748b; }
+    .s-card.corr { background: #ecfdf5; border-left: 4px solid #059669; }
+    .s-card.reas { background: #eff6ff; border-left: 4px solid #2563eb; }
+    .s-card.rewr { background: #eef2ff; border-left: 4px solid #4f46e5; }
+
+    .s-card-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .s-card.orig .s-card-label { color: #334155; }
+    .s-card.corr .s-card-label { color: #065f46; }
+    .s-card.reas .s-card-label { color: #1e40af; }
+    .s-card.rewr .s-card-label { color: #3730a3; }
+
+    .s-card-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.1rem;
+      gap: 0.75rem;
+    }
+
+    /* Pros & Cons Grid */
+    .pc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .pc-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .pc-box {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .pc-box.strengths { background: #ecfdf5; border-color: #a7f3d0; }
+    .pc-box.weaknesses { background: #fef2f2; border-color: #fecaca; }
+
+    .pc-box h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .pc-box.strengths h4 { color: #065f46; }
+    .pc-box.weaknesses h4 { color: #991b1b; }
+
+    .pc-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .advice-box {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* Structural Badges & Segments */
+    .struct-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      margin-right: 0.35rem;
+      margin-bottom: 0.1rem;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    .struct-hook { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; }
+    .struct-context { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .struct-topic { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+    .struct-detail { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .struct-conclusion { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .struct-opinion { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+    .struct-reason { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .struct-example { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .struct-default { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .annotated-segment {
+      display: inline;
+      border-radius: 5px;
+      padding: 0.08rem 0.15rem;
+    }
+    .seg-hook { background: rgba(250, 232, 255, 0.55); }
+    .seg-context { background: rgba(224, 242, 254, 0.55); }
+    .seg-topic { background: rgba(224, 231, 255, 0.6); }
+    .seg-detail { background: rgba(209, 250, 229, 0.5); }
+    .seg-conclusion { background: rgba(254, 243, 199, 0.55); }
+    .seg-opinion { background: rgba(224, 231, 255, 0.6); }
+    .seg-reason { background: rgba(209, 250, 229, 0.5); }
+    .seg-example { background: rgba(255, 237, 213, 0.55); }
+
+    .essay-prose {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .essay-para {
+      margin: 0 0 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .essay-para:last-child { margin-bottom: 0; }
+
+    .essay-para-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .switch-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s ease;
+    }
+    .switch-track.active { background: var(--primary); }
+    .switch-thumb {
+      position: absolute;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .switch-track.active .switch-thumb { transform: translateX(20px); }
+
+    /* Vocab & Upgrades Table */
+    .vocab-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .vocab-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .vocab-card {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .vocab-term {
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .upgrade-item {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .upgrade-diff {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .u-before {
+      text-decoration: line-through;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .u-after {
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 1.1rem 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 1.4rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 1.35rem;
+      line-height: 1;
+      padding: 0.2rem 0.45rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--surface-soft); color: var(--text); }
+
+    .date-input-group {
+      display: flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #fff;
+    }
+    .date-input-group:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+    .date-prefix {
+      width: 120px;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 0.6rem 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    .name-input {
+      flex: 1;
+      border: none;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      min-width: 0;
+    }
+
+    .modal-foot {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">GSAT Writing Coach</h1>
+          <p class="brand-sub">學測兩段式英文作文自學教練</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Font size selector -->
+        <div class="font-group" role="group" aria-label="字體大小">
+          <button type="button" class="font-btn" data-font="sm">小</button>
+          <button type="button" class="font-btn active" data-font="md">中</button>
+          <button type="button" class="font-btn" data-font="lg">大</button>
+        </div>
+
+        <!-- Save button (Study View only, between Font Size and 重新輸入) -->
+        <button id="btnOpenSaveModal" type="button" class="btn btn-sm btn-emerald hidden">存檔</button>
+
+        <!-- Reset button (Study View only) -->
+        <button id="btnResetView" type="button" class="btn btn-sm btn-outline hidden">重新輸入</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="landingView" class="stack">
+      <div class="card">
+        <span class="badge badge-primary">專為台灣高中學測兩段式作文設計</span>
+        <h2 class="hero-title">把 AI 批改結果變成好讀、好學的互動講義</h2>
+        <p class="hero-desc">
+          將你的作文拍照或輸入給 AI（ChatGPT、Gemini、Claude 皆可），複製回傳的 JSON 格式並貼上此頁面，一鍵整理出逐句解說、段落優缺點、結構標示範文與升級對照。
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h3>複製批改指令</h3>
+              <p>將下方指令連同作文照片傳給 AI，請 AI 輸出純 JSON 批改結果。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h3>貼上 JSON 內容</h3>
+              <p>一鍵複製 AI 回覆貼入文字框（含 ```json 標記也會自動清理）。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h3>開始互動學習</h3>
+              <p>按下 Let’s start! 即可切換四個主標籤，並可存檔至我的作文庫。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-bar">
+          <div>
+            <p class="prompt-bar-title">AI 作文批改指令（含 JSON 格式規範）</p>
+            <p class="prompt-bar-sub">內建 A2–B1 程度校正、結構標示與粗體紅色轉承詞規則。</p>
+          </div>
+          <div class="prompt-actions">
+            <button id="btnTogglePrompt" type="button" class="btn btn-sm btn-outline">預覽指令</button>
+            <button id="btnCopyPrompt" type="button" class="btn btn-sm btn-primary">一鍵複製 AI 批改指令</button>
+          </div>
+        </div>
+        <pre id="promptPreviewBox" class="prompt-preview hidden"></pre>
+      </div>
+
+      <!-- JSON Input -->
+      <div class="card">
+        <label for="jsonInput" class="input-label">貼上 AI 回傳的 JSON 內容</label>
+        <textarea
+          id="jsonInput"
+          class="json-textarea"
+          placeholder='請將 AI 產生的 JSON 結果完整貼上於此... 或直接點擊下方「載入範例」體驗完整功能。'
+        ></textarea>
+
+        <div id="errorBox" class="error-box hidden">
+          <strong>JSON 格式解析失敗</strong>
+          <span id="errorMessage"></span>
+        </div>
+
+        <div class="action-row">
+          <button id="btnStart" type="button" class="btn btn-primary">Let’s start!</button>
+          <button id="btnLoadSample" type="button" class="btn btn-outline">載入範例</button>
+          <button id="btnClearInput" type="button" class="btn btn-danger-soft">清空</button>
+        </div>
+      </div>
+
+      <!-- My Essay Archive -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3>我的作文庫</h3>
+            <p id="storageModeNote">儲存在瀏覽器本機（IndexedDB，不支援時自動切換至 localStorage）。</p>
+          </div>
+          <span id="archiveCountBadge" class="badge badge-slate">0 篇</span>
+        </div>
+        <div id="archiveList" class="archive-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY VIEW ==================== -->
+    <section id="studyView" class="hidden stack">
+      <div class="card topic-banner">
+        <div>
+          <span class="badge badge-primary" style="margin-bottom:0.35rem;">作文主題與程度資訊</span>
+          <h2 id="essayTopicTitle" style="margin:0; font-size:1.25rem; font-weight:800;"></h2>
+        </div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <span id="metaLevelBadge" class="badge badge-primary">程度：A2</span>
+          <span id="metaGenreBadge" class="badge badge-slate">文體：說明 / 議論文</span>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tabs-inner" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="p1">第一段</button>
+          <button type="button" class="tab-btn" data-tab="p2">第二段</button>
+          <button type="button" class="tab-btn" data-tab="m1">完整範文(一)</button>
+          <button type="button" class="tab-btn" data-tab="m2">完整範文(二)</button>
+        </div>
+      </div>
+
+      <div id="tabContent" class="stack"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GSAT Writing Coach · 專為學測英文作文設計的簡約自學介面</span>
+      <span>文章內<span class="transition-word">粗體紅色</span>為轉承詞，<span class="key-expr">底色粗體</span>為推薦學習表達。</span>
+    </div>
+  </footer>
+
+  <!-- Save Modal -->
+  <div id="saveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="saveModalTitle">存檔到「我的作文庫」</h3>
+        <button id="btnCloseSaveModal" type="button" class="modal-close" aria-label="關閉">&times;</button>
+      </div>
+      <label for="saveNameInput" class="input-label" style="font-size:0.86rem;">檔名（日期與自訂名稱）</label>
+      <div class="date-input-group">
+        <input id="saveDateInput" type="text" class="date-prefix" aria-label="存檔日期" />
+        <input id="saveNameInput" type="text" class="name-input" placeholder="輸入作文名稱（例如：睡前滑手機）" />
+      </div>
+      <p style="margin:0.45rem 0 0; font-size:0.76rem; color:var(--text-soft);">預設今天日期（YYYY/MM/DD），後方可自由輸入標題。</p>
+      <div class="modal-foot">
+        <button id="btnCancelSave" type="button" class="btn btn-sm btn-outline">取消</button>
+        <button id="btnConfirmSave" type="button" class="btn btn-sm btn-emerald-solid">確認存檔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. AI SYSTEM PROMPT
+      // =====================================================================
+      var AI_SYSTEM_PROMPT = [
+        '你是我的學測英文寫作教練（GSAT Writing Coach）。我會把我的兩段式英文作文拍照或輸入給你，請你依照以下規則批改，並「嚴格只輸出一個合法的 JSON 物件」（不要有多餘開場白或結尾文字）：',
+        '',
+        '【批改要求】',
+        '1. 逐句解說（第一段與第二段分開）：',
+        '   - original：學生原句',
+        '   - corrected：修改文法後的句子',
+        '   - reason：繁體中文說明文法修改原因',
+        '   - rewrite：改寫建議（增加細節、讓語句更通順，難度符合學生原本程度；不確定則抓 A2）',
+        '2. 本段落優缺點分析（tone：客觀、直白、有建設性）：',
+        '   - strengths：優點陣列',
+        '   - weaknesses：缺點陣列',
+        '   - advice：具體改進建議',
+        '3. 整段改進建議（120–150 字）：',
+        '   - 明確標示結構（說明文用 Topic Sentence / Supporting Details / Conclusion；意見文用 OREO；敘事文用時間轉承詞）。',
+        '   - 所有轉承詞一律用 <t>轉承詞</t> 包住（網頁會顯示為粗體紅色）。',
+        '   - 值得學習的重要表達請用 **片語** 包住（網頁會高亮顯示）。',
+        '4. modelEssay1：整合兩段改進建議的完整範文(一)。',
+        '5. modelEssay2：升級至 A2–B1 的完整範文(二)，口語改為較書面語（如 more and more popular → increasingly popular），第一段加入 Hook 與 Context 再接 Topic Sentence，並提供 upgrades 對照表。',
+        '',
+        '【必須嚴格遵守的 JSON 格式】',
+        '{',
+        '  "meta": { "topic": "作文題目", "studentLevel": "A2", "genre": "說明文 / 議論文 / 敘事文" },',
+        '  "paragraph1": {',
+        '    "sentences": [{ "original": "...", "corrected": "...", "reason": "...", "rewrite": "..." }],',
+        '    "analysis": { "strengths": ["..."], "weaknesses": ["..."], "advice": "..." },',
+        '    "rewrite": {',
+        '      "structureType": "說明文 / OREO / 敘事文",',
+        '      "wordCount": 132,',
+        '      "segments": [{ "label": "Topic Sentence", "type": "topic", "text": "<t>First</t>, ..." }],',
+        '      "logicExplanation": "...",',
+        '      "keyVocab": [{ "term": "...", "meaning": "..." }]',
+        '    }',
+        '  },',
+        '  "paragraph2": { "sentences": [], "analysis": { "strengths": [], "weaknesses": [], "advice": "" }, "rewrite": { "structureType": "", "wordCount": 135, "segments": [], "logicExplanation": "", "keyVocab": [] } },',
+        '  "modelEssay1": { "p1Segments": [], "p2Segments": [], "keyExpressions": [{ "term": "...", "meaning": "..." }] },',
+        '  "modelEssay2": { "levelNote": "A2–B1 升級版（加入 Hook + Context）", "p1Segments": [], "p2Segments": [], "upgrades": [{ "before": "more and more popular", "after": "increasingly popular", "reason": "..." }] }',
+        '}',
+        '',
+        '注意：segments 的 type 請使用：hook, context, topic, detail, conclusion, opinion, reason, example。'
+      ].join('\n');
+
+      // =====================================================================
+      // 2. SAMPLE GSAT 2-PARAGRAPH ESSAY DATA
+      // =====================================================================
+      var SAMPLE_DATA = {
+        meta: {
+          topic: 'Using Smartphones Before Bed（睡前滑手機的習慣）',
+          studentLevel: 'A2',
+          genre: '說明 / 議論文'
+        },
+        paragraph1: {
+          sentences: [
+            {
+              original: 'Nowadays, using smartphone before bed is more and more popular.',
+              corrected: 'Nowadays, using a smartphone before bed is more and more popular.',
+              reason: 'smartphone 為可數單數名詞，必須加上冠詞 a，或是改為複數 smartphones。',
+              rewrite: 'Nowadays, using smartphones before bed is becoming more and more popular among high school students.'
+            },
+            {
+              original: 'Many student like to watch short video or chat with friends on bed.',
+              corrected: 'Many students like to watch short videos or chat with friends in bed.',
+              reason: 'Many 後接複數名詞 students；short videos 用複數表示各類短影音；「躺在床上」的固定介系詞是 in bed 而非 on bed。',
+              rewrite: 'Many students like to scroll through short videos or chat with friends online while lying in bed.'
+            },
+            {
+              original: 'Because the screen is very bright, so they cannot sleep well.',
+              corrected: 'Because the screen is very bright, they cannot sleep well.',
+              reason: '英文文法中 Because 與 so 不能同時出現在同一個句子裡，必須擇一保留。',
+              rewrite: 'Because the blue light from the screen is very bright, their brains stay awake and they cannot sleep well.'
+            }
+          ],
+          analysis: {
+            strengths: [
+              '主題非常明確，第一句就能讓閱卷老師知道你在討論「睡前滑手機」。',
+              '有舉出看短影音與跟朋友聊天等貼近生活的日常例子。'
+            ],
+            weaknesses: [
+              '出現典型的中式英文文法錯誤（如 Because...so... 連用、可數名詞漏加 s）。',
+              '段落偏短、細節不夠具體，缺少明確的結論句收尾，字數距離學測建議的 120–150 字還有一段距離。'
+            ],
+            advice: '建議先修正單複數與連接詞基本錯誤，再把「為什麼滑手機會影響睡眠」與「隔天早上有什麼後果」補上 2–3 句具體細節，最後用一句結論總結。'
+          },
+          rewrite: {
+            structureType: '說明文（Topic Sentence + Supporting Details + Conclusion）',
+            wordCount: 132,
+            segments: [
+              { label: 'Topic Sentence', type: 'topic', text: 'Nowadays, using smartphones before bed is becoming **more and more popular** among teenagers.' },
+              { label: 'Supporting Details', type: 'detail', text: '<t>First</t>, many students like to watch short videos or chat with friends in bed after a long day at school. <t>However</t>, they often lose track of time and stay up past midnight. <t>Moreover</t>, because the bright screen light makes their brains stay active, it becomes difficult for them to **fall asleep quickly**. <t>As a result</t>, they feel tired and sleepy during morning classes the next day.' },
+              { label: 'Conclusion', type: 'conclusion', text: '<t>In short</t>, although smartphones bring quick fun at night, they can easily hurt our sleep quality and daily life.' }
+            ],
+            logicExplanation: '本段採用清楚的說明文架構：先點出「睡前滑手機很普遍」作為主題句，再用 First / However / Moreover / As a result 串聯「行為 → 熬夜 → 藍光影響 → 隔天疲累」的因果細節，最後以 In short 收尾。',
+            keyVocab: [
+              { term: 'lose track of time', meaning: '忘記時間' },
+              { term: 'fall asleep quickly', meaning: '快速入睡' },
+              { term: 'sleep quality', meaning: '睡眠品質' },
+              { term: 'stay up past midnight', meaning: '熬夜超過半夜' }
+            ]
+          }
+        },
+        paragraph2: {
+          sentences: [
+            {
+              original: 'In my opinion, we should not use phone before sleep.',
+              corrected: 'In my opinion, we should not use phones before sleeping.',
+              reason: 'before 為介系詞，後面應接動名詞 sleeping 或名詞 sleep（不可接原形動詞）；phone 改為複數泛指手機。',
+              rewrite: 'In my opinion, students should avoid using their smartphones for at least thirty minutes before going to bed.'
+            },
+            {
+              original: 'If we put phone outside bedroom, we can read book or listen soft music.',
+              corrected: 'If we put our phones outside the bedroom, we can read books or listen to soft music.',
+              reason: 'listen 為不及物動詞，必須搭配介系詞 to（listen to music）；可數名詞 book 與 bedroom 需補上複數或冠詞。',
+              rewrite: 'For example, if we leave our phones outside the bedroom, we can read a favorite book or listen to soft music instead.'
+            },
+            {
+              original: 'Then we will be healthy and have good grade.',
+              corrected: 'Then we will be healthier and get better grades.',
+              reason: 'good grade 應改為複數 grades；搭配比較級 healthier 與 better grades 會更自然有力。',
+              rewrite: 'Finally, getting enough rest helps us feel healthier, focus better in class, and earn higher grades at school.'
+            }
+          ],
+          analysis: {
+            strengths: [
+              '有清楚表達個人立場（In my opinion），並提出「把手機放房外」的具體解方。',
+              '替代方案（看書、聽輕音樂）合理且符合高中生生活。'
+            ],
+            weaknesses: [
+              '介系詞搭配常漏掉（listen to、before sleeping）。',
+              '句子偏短且結構鬆散，缺少轉承詞引導理由與例子。'
+            ],
+            advice: '第二段建議套用 OREO 架構：先亮出明確意見（Opinion），說明理由（Reason），再舉出可執行的做法（Example），最後重新呼應立場（Opinion）。'
+          },
+          rewrite: {
+            structureType: 'OREO 議論文架構（Opinion + Reason + Example + Opinion）',
+            wordCount: 136,
+            segments: [
+              { label: 'Opinion', type: 'opinion', text: 'In my opinion, we should build the habit of putting our smartphones away before going to bed.' },
+              { label: 'Reason', type: 'reason', text: '<t>First</t>, good sleep is very important for our health and learning. When our eyes and minds get enough rest, we can **stay focused** during school.' },
+              { label: 'Example', type: 'example', text: '<t>For example</t>, I started charging my phone on the desk outside my bedroom last month. <t>Instead</t> of checking messages, I now read a comic book or **listen to soft music** for twenty minutes before sleeping.' },
+              { label: 'Opinion', type: 'opinion', text: '<t>Therefore</t>, I feel much happier and wake up full of energy every morning. <t>In conclusion</t>, small changes in our bedtime habits can truly **make a big difference**.' }
+            ],
+            logicExplanation: '本段採用 OREO 架構：清楚表明立場 → 說明睡眠對健康與學習的重要性 → 分享自己將手機放房外的實際例子 → 以 Therefore 與 In conclusion 總結並呼應立場。',
+            keyVocab: [
+              { term: 'stay focused', meaning: '保持專注' },
+              { term: 'listen to soft music', meaning: '聽輕柔的音樂' },
+              { term: 'make a big difference', meaning: '帶來很大的改變' },
+              { term: 'full of energy', meaning: '充滿活力' }
+            ]
+          }
+        },
+        modelEssay1: {
+          p1Segments: [
+            { label: 'Topic Sentence', type: 'topic', text: 'Nowadays, using smartphones before bed is becoming **more and more popular** among teenagers.' },
+            { label: 'Supporting Details', type: 'detail', text: '<t>First</t>, many students like to watch short videos or chat with friends in bed after a long day at school. <t>However</t>, they often lose track of time and stay up past midnight. <t>Moreover</t>, because the bright screen light makes their brains stay active, it becomes difficult for them to **fall asleep quickly**. <t>As a result</t>, they feel tired and sleepy during morning classes the next day.' },
+            { label: 'Conclusion', type: 'conclusion', text: '<t>In short</t>, although smartphones bring quick fun at night, they can easily hurt our sleep quality and daily life.' }
+          ],
+          p2Segments: [
+            { label: 'Opinion', type: 'opinion', text: 'In my opinion, we should build the habit of putting our smartphones away before going to bed.' },
+            { label: 'Reason', type: 'reason', text: '<t>First</t>, good sleep is very important for our health and learning. When our eyes and minds get enough rest, we can **stay focused** during school.' },
+            { label: 'Example', type: 'example', text: '<t>For example</t>, I started charging my phone on the desk outside my bedroom last month. <t>Instead</t> of checking messages, I now read a comic book or **listen to soft music** for twenty minutes before sleeping.' },
+            { label: 'Opinion', type: 'opinion', text: '<t>Therefore</t>, I feel much happier and wake up full of energy every morning. <t>In conclusion</t>, small changes in our bedtime habits can truly **make a big difference**.' }
+          ],
+          keyExpressions: [
+            { term: 'more and more popular', meaning: '越來越受歡迎' },
+            { term: 'fall asleep quickly', meaning: '快速入睡' },
+            { term: 'stay focused', meaning: '保持專注' },
+            { term: 'make a big difference', meaning: '產生巨大改變' }
+          ]
+        },
+        modelEssay2: {
+          levelNote: 'A2–B1 升級版：第一段加入 Hook 與 Context 再接 Topic Sentence，並將口語用詞升級為較書面正式的表達。',
+          p1Segments: [
+            { label: 'Hook', type: 'hook', text: 'Have you ever checked your phone for "just five minutes" at night and suddenly realized it was already two in the morning?' },
+            { label: 'Context', type: 'context', text: 'In today’s digital world, smartphones are closely connected to our daily routines, especially for high school students.' },
+            { label: 'Topic Sentence', type: 'topic', text: '<t>Consequently</t>, using smartphones before bed has become **increasingly popular** among teenagers.' },
+            { label: 'Supporting Details', type: 'detail', text: '<t>Firstly</t>, many students tend to unwind by scrolling through short videos or messaging friends in bed. <t>However</t>, the blue light from the screen keeps the brain alert, making it hard to **fall into a deep sleep**. <t>Furthermore</t>, this unhealthy habit frequently leads to **poor concentration** during morning lessons.' },
+            { label: 'Conclusion', type: 'conclusion', text: '<t>In short</t>, while smartphones offer instant entertainment, using them at bedtime can seriously **harm our sleep quality**.' }
+          ],
+          p2Segments: [
+            { label: 'Opinion', type: 'opinion', text: 'From my perspective, students should take practical steps to **limit screen time** before going to sleep.' },
+            { label: 'Reason', type: 'reason', text: '<t>First</t>, sufficient rest is essential for both physical health and academic performance.' },
+            { label: 'Example', type: 'example', text: '<t>For instance</t>, I made a rule to charge my smartphone outside my bedroom one month ago. <t>Instead</t> of checking notifications, I now read a relaxing book or listen to calm music for twenty minutes before bed.' },
+            { label: 'Opinion', type: 'opinion', text: '<t>Therefore</t>, I wake up feeling refreshed and stay more productive throughout the day. <t>To sum up</t>, making one simple adjustment to our nightly routine can bring **lasting benefits**.' }
+          ],
+          upgrades: [
+            { before: 'more and more popular', after: 'increasingly popular', reason: '將口語重複字 more and more 升級為書面常用副詞 increasingly。' },
+            { before: 'In my opinion', after: 'From my perspective', reason: '替換成較成熟正式的議論文立場表達。' },
+            { before: 'good sleep is very important', after: 'sufficient rest is essential', reason: '提升形容詞與名詞精準度，避免過度使用 good 與 very important。' },
+            { before: 'hurt our sleep quality', after: 'harm our sleep quality', reason: '搭配抽象名詞 quality 時，用 harm 比 hurt 更自然。' }
+          ]
+        }
+      };
+
+      // =====================================================================
+      // 3. STATE
+      // =====================================================================
+      var state = {
+        data: null,
+        rawJson: '',
+        activeTab: 'p1',
+        sentenceIndex: { p1: 0, p2: 0 },
+        showStructure: { m1: true, m2: true },
+        fontSize: 'md'
+      };
+
+      // =====================================================================
+      // 4. STORAGE (IndexedDB with automatic localStorage fallback)
+      // =====================================================================
+      var DB_NAME = 'GSATWritingCoachDB';
+      var DB_VERSION = 1;
+      var STORE_NAME = 'essays';
+      var LS_KEY = 'gsat_writing_coach_archive_v1';
+      var useLocalStorageFallback = false;
+
+      function readLocalArchive() {
+        try {
+          var raw = window.localStorage.getItem(LS_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeLocalArchive(arr) {
+        window.localStorage.setItem(LS_KEY, JSON.stringify(arr));
+      }
+
+      function openEssayDB() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          var req;
+          try {
+            req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          } catch (err) {
+            reject(err);
+            return;
+          }
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          req.onsuccess = function (e) { resolve(e.target.result); };
+          req.onerror = function (e) { reject(e.target.error || new Error('IndexedDB open failed')); };
+        });
+      }
+
+      function getAllEssays() {
+        if (useLocalStorageFallback) {
+          var list = readLocalArchive().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          return Promise.resolve(list);
+        }
+        return openEssayDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE_NAME, 'readonly');
+            var req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = function () {
+              var items = (req.result || []).sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+              resolve(items);
+            };
+            req.onerror = function () { reject(req.error); };
+          });
+        }).catch(function () {
+          useLocalStorageFallback = true;
+          updateStorageNote();
+          var list = readLocalArchive().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          return list;
+        });
+      }
+
+      function saveEssay(record) {
+        if (useLocalStorageFallback) {
+          var arr = readLocalArchive();
+          record.id = Date.now();
+          arr.push(record);
+          writeLocalArchive(arr);
+          return Promise.resolve(record.id);
+        }
+        return openEssayDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE_NAME, 'readwrite');
+            var req = tx.objectStore(STORE_NAME).add(record);
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error); };
+          });
+        }).catch(function () {
+          useLocalStorageFallback = true;
+          updateStorageNote();
+          var arr = readLocalArchive();
+          record.id = Date.now();
+          arr.push(record);
+          writeLocalArchive(arr);
+          return record.id;
+        });
+      }
+
+      function deleteEssay(id) {
+        var numId = Number(id);
+        if (useLocalStorageFallback) {
+          var arr = readLocalArchive().filter(function (item) { return Number(item.id) !== numId; });
+          writeLocalArchive(arr);
+          return Promise.resolve();
+        }
+        return openEssayDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE_NAME, 'readwrite');
+            var req = tx.objectStore(STORE_NAME).delete(numId);
+            req.onsuccess = function () { resolve(); };
+            req.onerror = function () { reject(req.error); };
+          });
+        }).catch(function () {
+          useLocalStorageFallback = true;
+          updateStorageNote();
+          var arr = readLocalArchive().filter(function (item) { return Number(item.id) !== numId; });
+          writeLocalArchive(arr);
+        });
+      }
+
+      function updateStorageNote() {
+        var el = document.getElementById('storageModeNote');
+        if (el && useLocalStorageFallback) {
+          el.textContent = '目前環境受限，已自動切換為 localStorage 安全模式儲存作文。';
+        }
+      }
+
+      // =====================================================================
+      // 5. TEXT FORMATTING & HELPERS
+      // =====================================================================
+      var TRANSITION_REGEX = /\b(On the other hand|As a result|For example|For instance|In addition|In conclusion|To sum up|In short|All in all|First of all|To begin with|After that|At last|Even though|Firstly|Secondly|Thirdly|Furthermore|Moreover|However|Nevertheless|Therefore|Consequently|Finally|Meanwhile|Eventually|Besides|Although|Because|Since|Afterward|Later|Suddenly|First|Second|Third|Thus)\b/gi;
+
+      function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatAnnotatedText(rawText) {
+        if (typeof rawText !== 'string') return '';
+        var safe = escapeHtml(rawText);
+
+        // 1. Explicit tags
+        safe = safe.replace(/&lt;t&gt;([\s\S]*?)&lt;\/t&gt;/gi, '<span class="transition-word">$1</span>');
+        safe = safe.replace(/&lt;trans&gt;([\s\S]*?)&lt;\/trans&gt;/gi, '<span class="transition-word">$1</span>');
+        safe = safe.replace(/&lt;mark&gt;([\s\S]*?)&lt;\/mark&gt;/gi, '<span class="transition-word">$1</span>');
+        safe = safe.replace(/&lt;span\s+class=(?:&quot;|&#39;)transition(?:-word)?(?:&quot;|&#39;)&gt;([\s\S]*?)&lt;\/span&gt;/gi, '<span class="transition-word">$1</span>');
+
+        // 2. Bold key expressions **...**
+        safe = safe.replace(/\*\*([\s\S]*?)\*\*/g, '<span class="key-expr">$1</span>');
+
+        // 3. Auto-wrap plain-text transition words outside existing transition spans
+        var parts = safe.split(/(<[^>]+>)/g);
+        var insideTrans = false;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].charAt(0) === '<') {
+            if (parts[i].indexOf('class="transition-word"') !== -1) insideTrans = true;
+            else if (parts[i] === '</span>' && insideTrans) insideTrans = false;
+            continue;
+          }
+          if (!insideTrans) {
+            parts[i] = parts[i].replace(TRANSITION_REGEX, '<span class="transition-word">$1</span>');
+          }
+        }
+        return parts.join('');
+      }
+
+      function formatCleanText(rawText) {
+        if (typeof rawText !== 'string') return '';
+        return escapeHtml(rawText)
+          .replace(/&lt;t&gt;([\s\S]*?)&lt;\/t&gt;/gi, '$1')
+          .replace(/&lt;trans&gt;([\s\S]*?)&lt;\/trans&gt;/gi, '$1')
+          .replace(/&lt;mark&gt;([\s\S]*?)&lt;\/mark&gt;/gi, '$1')
+          .replace(/&lt;span\s+class=(?:&quot;|&#39;)transition(?:-word)?(?:&quot;|&#39;)&gt;([\s\S]*?)&lt;\/span&gt;/gi, '$1')
+          .replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>');
+      }
+
+      function getTodayStr() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '/' + m + '/' + day;
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2600);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast('已複製到剪貼簿！');
+            return;
+          }
+        } catch (e) { /* fall through */ }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已複製到剪貼簿！');
+          }).catch(function () {
+            showToast('複製失敗，請手動預覽並複製');
+          });
+        } else {
+          showToast('複製失敗，請手動預覽並複製');
+        }
+      }
+
+      function applyFontSize(size) {
+        state.fontSize = size;
+        var root = document.documentElement;
+        root.classList.remove('font-sm', 'font-md', 'font-lg');
+        root.classList.add('font-' + size);
+        var btns = document.querySelectorAll('.font-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-font') === size);
+        }
+      }
+
+      function structClass(type) {
+        var map = {
+          hook: 'struct-hook',
+          context: 'struct-context',
+          topic: 'struct-topic',
+          detail: 'struct-detail',
+          conclusion: 'struct-conclusion',
+          opinion: 'struct-opinion',
+          reason: 'struct-reason',
+          example: 'struct-example'
+        };
+        return map[type] || 'struct-default';
+      }
+
+      function segClass(type) {
+        var map = {
+          hook: 'seg-hook',
+          context: 'seg-context',
+          topic: 'seg-topic',
+          detail: 'seg-detail',
+          conclusion: 'seg-conclusion',
+          opinion: 'seg-opinion',
+          reason: 'seg-reason',
+          example: 'seg-example'
+        };
+        return map[type] || '';
+      }
+
+      function renderSegmentsHtml(segments, annotated) {
+        if (!Array.isArray(segments) || segments.length === 0) {
+          return '<span style="color:var(--text-soft);">（無內容）</span>';
+        }
+        return segments.map(function (seg) {
+          if (!annotated) {
+            return formatCleanText(seg.text || '');
+          }
+          var t = (seg.type || 'default').toLowerCase();
+          var labelHtml = seg.label
+            ? '<span class="struct-badge ' + structClass(t) + '">' + escapeHtml(seg.label) + '</span>'
+            : '';
+          return '<span class="annotated-segment ' + segClass(t) + '">' + labelHtml + formatAnnotatedText(seg.text || '') + '</span>';
+        }).join(' ');
+      }
+
+      // =====================================================================
+      // 6. VIEW RENDERING
+      // =====================================================================
+      function renderArchiveList() {
+        var listEl = document.getElementById('archiveList');
+        var badgeEl = document.getElementById('archiveCountBadge');
+        if (!listEl || !badgeEl) return;
+
+        getAllEssays().then(function (items) {
+          badgeEl.textContent = items.length + ' 篇';
+          if (items.length === 0) {
+            listEl.innerHTML = '<div class="archive-empty">目前還沒有儲存任何作文。進入學習頁面後，點擊上方「存檔」按鈕即可建檔到這裡。</div>';
+            return;
+          }
+          listEl.innerHTML = items.map(function (item) {
+            var meta = (item.data && item.data.meta) || {};
+            var level = meta.studentLevel || 'A2';
+            var genre = meta.genre || '兩段式作文';
+            var topic = meta.topic || '';
+            return '' +
+              '<div class="archive-item">' +
+                '<div class="archive-meta">' +
+                  '<h4 class="archive-title">' + escapeHtml(item.title || item.date || '未命名作文') + '</h4>' +
+                  '<div class="archive-sub">' +
+                    '<span class="badge badge-primary">' + escapeHtml(level) + '</span>' +
+                    '<span class="badge badge-slate">' + escapeHtml(genre) + '</span>' +
+                    (topic ? '<span>' + escapeHtml(topic) + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="archive-actions">' +
+                  '<button type="button" class="btn btn-sm btn-primary archive-open-btn" data-id="' + escapeHtml(String(item.id)) + '">開啟回顧</button>' +
+                  '<button type="button" class="btn btn-sm btn-danger-soft archive-del-btn" data-id="' + escapeHtml(String(item.id)) + '">刪除</button>' +
+                '</div>' +
+              '</div>';
+          }).join('');
+        });
+      }
+
+      function openStudyView(data, rawJson) {
+        state.data = data;
+        state.rawJson = rawJson || JSON.stringify(data, null, 2);
+        state.activeTab = 'p1';
+        state.sentenceIndex = { p1: 0, p2: 0 };
+
+        var meta = data.meta || {};
+        document.getElementById('essayTopicTitle').textContent = meta.topic || '學測兩段式英文作文';
+        document.getElementById('metaLevelBadge').textContent = '程度：' + (meta.studentLevel || 'A2');
+        document.getElementById('metaGenreBadge').textContent = '文體：' + (meta.genre || '說明 / 議論文');
+
+        document.getElementById('landingView').classList.add('hidden');
+        document.getElementById('studyView').classList.remove('hidden');
+        document.getElementById('btnOpenSaveModal').classList.remove('hidden');
+        document.getElementById('btnResetView').classList.remove('hidden');
+
+        renderActiveTab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderParagraphTab(pkey) {
+        var para = state.data[pkey === 'p1' ? 'paragraph1' : 'paragraph2'] || {};
+        var sentences = Array.isArray(para.sentences) ? para.sentences : [];
+        var analysis = para.analysis || {};
+        var rewrite = para.rewrite || {};
+        var idx = Math.min(Math.max(0, state.sentenceIndex[pkey] || 0), Math.max(0, sentences.length - 1));
+        state.sentenceIndex[pkey] = idx;
+
+        var sentHtml = '';
+        if (sentences.length > 0) {
+          var s = sentences[idx];
+          var pct = Math.round(((idx + 1) / sentences.length) * 100);
+          var pills = sentences.map(function (_, i) {
+            return '<button type="button" class="sentence-pill' + (i === idx ? ' active' : '') + '" data-pkey="' + pkey + '" data-sidx="' + i + '">' + (i + 1) + '</button>';
+          }).join('');
+
+          sentHtml = '' +
+            '<div class="card">' +
+              '<div class="section-head" style="margin-bottom:0.25rem;">' +
+                '<div>' +
+                  '<h3>逐句解說</h3>' +
+                  '<p>點擊數字或使用上／下一句切換學習進度</p>' +
+                '</div>' +
+                '<span class="badge badge-primary">第 ' + (idx + 1) + ' / ' + sentences.length + ' 句</span>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+              '<div class="pills-row">' + pills + '</div>' +
+              '<div class="sentence-grid">' +
+                '<div class="s-card orig"><div class="s-card-label">1. 原句 (Original)</div><p class="s-card-text">' + escapeHtml(s.original || '') + '</p></div>' +
+                '<div class="s-card corr"><div class="s-card-label">2. 修改文法 (Grammar Correction)</div><p class="s-card-text">' + escapeHtml(s.corrected || '') + '</p></div>' +
+                '<div class="s-card reas"><div class="s-card-label">3. 修改原因 (Reason)</div><p class="s-card-text">' + escapeHtml(s.reason || '') + '</p></div>' +
+                '<div class="s-card rewr"><div class="s-card-label">4. 改寫建議 (Suggested Rewrite)</div><p class="s-card-text">' + formatAnnotatedText(s.rewrite || '') + '</p></div>' +
+              '</div>' +
+              '<div class="nav-row">' +
+                '<button type="button" class="btn btn-sm btn-outline sentence-nav" data-pkey="' + pkey + '" data-dir="-1"' + (idx === 0 ? ' disabled' : '') + '>← 上一句</button>' +
+                '<button type="button" class="btn btn-sm btn-primary sentence-nav" data-pkey="' + pkey + '" data-dir="1"' + (idx >= sentences.length - 1 ? ' disabled' : '') + '>下一句 →</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        var strengths = (Array.isArray(analysis.strengths) ? analysis.strengths : []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('');
+        var weaknesses = (Array.isArray(analysis.weaknesses) ? analysis.weaknesses : []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('');
+        var analysisHtml = '' +
+          '<div class="card">' +
+            '<div class="section-head">' +
+              '<div><h3>本段落優缺點分析</h3><p>Objective & outspoken feedback with constructive advice</p></div>' +
+            '</div>' +
+            '<div class="pc-grid">' +
+              '<div class="pc-box strengths"><h4>優點 (Strengths)</h4><ul>' + (strengths || '<li>無</li>') + '</ul></div>' +
+              '<div class="pc-box weaknesses"><h4>待改進 (Weaknesses)</h4><ul>' + (weaknesses || '<li>無</li>') + '</ul></div>' +
+            '</div>' +
+            '<div class="advice-box"><strong>教練建議：</strong>' + escapeHtml(analysis.advice || '') + '</div>' +
+          '</div>';
+
+        var vocabCards = (Array.isArray(rewrite.keyVocab) ? rewrite.keyVocab : []).map(function (v) {
+          return '<div class="vocab-card"><span class="vocab-term">' + escapeHtml(v.term || '') + '</span><span>' + escapeHtml(v.meaning || '') + '</span></div>';
+        }).join('');
+
+        var rewriteHtml = '' +
+          '<div class="card">' +
+            '<div class="section-head">' +
+              '<div>' +
+                '<h3>整段改進建議與結構標示</h3>' +
+                '<p>' + escapeHtml(rewrite.structureType || '段落結構改寫') + '</p>' +
+              '</div>' +
+              '<span class="badge badge-emerald">約 ' + escapeHtml(String(rewrite.wordCount || '120–150')) + ' 字</span>' +
+            '</div>' +
+            '<div class="essay-para"><p class="essay-prose">' + renderSegmentsHtml(rewrite.segments || [], true) + '</p></div>' +
+            (rewrite.logicExplanation ? '<div class="advice-box" style="background:var(--primary-soft); border-color:var(--primary-border); color:#1e1b4b; margin-top:0.85rem;"><strong>結構與邏輯說明：</strong>' + escapeHtml(rewrite.logicExplanation) + '</div>' : '') +
+            (vocabCards ? '<h4 style="margin:1.1rem 0 0; font-size:0.9rem; font-weight:800;">值得學習的重點表達</h4><div class="vocab-list">' + vocabCards + '</div>' : '') +
+          '</div>';
+
+        return sentHtml + analysisHtml + rewriteHtml;
+      }
+
+      function renderModelTab(key) {
+        var isM2 = key === 'm2';
+        var model = state.data[isM2 ? 'modelEssay2' : 'modelEssay1'] || {};
+        var annotated = !!state.showStructure[key];
+        var p1 = model.p1Segments || (state.data.paragraph1 && state.data.paragraph1.rewrite && state.data.paragraph1.rewrite.segments) || [];
+        var p2 = model.p2Segments || (state.data.paragraph2 && state.data.paragraph2.rewrite && state.data.paragraph2.rewrite.segments) || [];
+
+        var extraHtml = '';
+        if (!isM2 && Array.isArray(model.keyExpressions) && model.keyExpressions.length > 0) {
+          extraHtml = '<div class="card"><h3 style="margin:0; font-size:1rem; font-weight:800;">重點表達整理</h3><div class="vocab-list">' +
+            model.keyExpressions.map(function (v) {
+              return '<div class="vocab-card"><span class="vocab-term">' + escapeHtml(v.term || '') + '</span><span>' + escapeHtml(v.meaning || '') + '</span></div>';
+            }).join('') +
+            '</div></div>';
+        }
+        if (isM2 && Array.isArray(model.upgrades) && model.upgrades.length > 0) {
+          extraHtml = '<div class="card"><h3 style="margin:0 0 0.75rem; font-size:1rem; font-weight:800;">範文(一) → 範文(二) 升級亮點對照</h3><div class="stack" style="gap:0.65rem;">' +
+            model.upgrades.map(function (u) {
+              return '<div class="upgrade-item">' +
+                '<div class="upgrade-diff"><span class="u-before">' + escapeHtml(u.before || '') + '</span><span>→</span><span class="u-after">' + escapeHtml(u.after || '') + '</span></div>' +
+                '<div style="color:var(--text-muted); font-size:0.84rem;">' + escapeHtml(u.reason || '') + '</div>' +
+              '</div>';
+            }).join('') +
+            '</div></div>';
+        }
+
+        return '' +
+          '<div class="card">' +
+            '<div class="section-head">' +
+              '<div>' +
+                '<h3>' + (isM2 ? '完整範文(二)｜A2–B1 進階升級版' : '完整範文(一)｜兩段整合改寫版') + '</h3>' +
+                '<p>' + escapeHtml(isM2 ? (model.levelNote || '加入 Hook 與 Context，語氣更書面自然。') : '整合第一段與第二段的改進建議，可切換檢視結構標示。') + '</p>' +
+              '</div>' +
+              '<button type="button" class="toggle-wrap toggle-btn" data-toggle="' + key + '" aria-pressed="' + (annotated ? 'true' : 'false') + '">' +
+                '<span>' + (annotated ? '標示結構與轉承詞' : '無標示文章') + '</span>' +
+                '<span class="switch-track' + (annotated ? ' active' : '') + '"><span class="switch-thumb"></span></span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="essay-para">' +
+              '<p class="essay-para-title">Paragraph 1</p>' +
+              '<p class="essay-prose">' + renderSegmentsHtml(p1, annotated) + '</p>' +
+            '</div>' +
+            '<div class="essay-para">' +
+              '<p class="essay-para-title">Paragraph 2</p>' +
+              '<p class="essay-prose">' + renderSegmentsHtml(p2, annotated) + '</p>' +
+            '</div>' +
+          '</div>' +
+          extraHtml;
+      }
+
+      function renderActiveTab() {
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].classList.toggle('active', tabBtns[i].getAttribute('data-tab') === state.activeTab);
+        }
+        var container = document.getElementById('tabContent');
+        if (!state.data || !container) return;
+        if (state.activeTab === 'p1' || state.activeTab === 'p2') {
+          container.innerHTML = renderParagraphTab(state.activeTab);
+        } else {
+          container.innerHTML = renderModelTab(state.activeTab);
+        }
+      }
+
+      function parseAndStart() {
+        var raw = document.getElementById('jsonInput').value.trim();
+        var errorBox = document.getElementById('errorBox');
+        var errorMsg = document.getElementById('errorMessage');
+        errorBox.classList.add('hidden');
+
+        if (!raw) {
+          errorMsg.textContent = '請先貼上 AI 回傳的 JSON 內容，或點擊「載入範例」體驗。';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        // Strip markdown code fences if present
+        var cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        var firstBrace = cleaned.indexOf('{');
+        var lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+        }
+
+        try {
+          var parsed = JSON.parse(cleaned);
+          if (!parsed || (!parsed.paragraph1 && !parsed.paragraph2)) {
+            throw new Error('JSON 缺少 paragraph1 或 paragraph2 欄位。');
+          }
+          openStudyView(parsed, cleaned);
+        } catch (err) {
+          errorMsg.textContent = err.message || '請確認貼上的是完整的 JSON 格式。';
+          errorBox.classList.remove('hidden');
+        }
+      }
+
+      // =====================================================================
+      // 7. EVENT WIRING
+      // =====================================================================
+      document.getElementById('promptPreviewBox').textContent = AI_SYSTEM_PROMPT;
+      renderArchiveList();
+
+      // Font size buttons
+      var fontBtns = document.querySelectorAll('.font-btn');
+      for (var i = 0; i < fontBtns.length; i++) {
+        fontBtns[i].addEventListener('click', function () {
+          applyFontSize(this.getAttribute('data-font'));
+        });
+      }
+
+      // Prompt preview & copy
+      document.getElementById('btnTogglePrompt').addEventListener('click', function () {
+        var box = document.getElementById('promptPreviewBox');
+        var hidden = box.classList.toggle('hidden');
+        this.textContent = hidden ? '預覽指令' : '收合指令';
+      });
+
+      document.getElementById('btnCopyPrompt').addEventListener('click', function () {
+        copyToClipboard(AI_SYSTEM_PROMPT);
+      });
+
+      // Home action buttons
+      document.getElementById('btnStart').addEventListener('click', parseAndStart);
+
+      document.getElementById('btnLoadSample').addEventListener('click', function () {
+        var sampleStr = JSON.stringify(SAMPLE_DATA, null, 2);
+        document.getElementById('jsonInput').value = sampleStr;
+        document.getElementById('errorBox').classList.add('hidden');
+        showToast('已載入學測作文範例！');
+        openStudyView(SAMPLE_DATA, sampleStr);
+      });
+
+      document.getElementById('btnClearInput').addEventListener('click', function () {
+        document.getElementById('jsonInput').value = '';
+        document.getElementById('errorBox').classList.add('hidden');
+        showToast('已清空輸入框');
+      });
+
+      // Back to home
+      document.getElementById('btnResetView').addEventListener('click', function () {
+        document.getElementById('studyView').classList.add('hidden');
+        document.getElementById('landingView').classList.remove('hidden');
+        document.getElementById('btnOpenSaveModal').classList.add('hidden');
+        document.getElementById('btnResetView').classList.add('hidden');
+        renderArchiveList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Save modal
+      var saveModal = document.getElementById('saveModal');
+      var saveDateInput = document.getElementById('saveDateInput');
+      var saveNameInput = document.getElementById('saveNameInput');
+
+      function closeSaveModal() {
+        saveModal.classList.add('hidden');
+      }
+
+      document.getElementById('btnOpenSaveModal').addEventListener('click', function () {
+        if (!state.data) return;
+        saveDateInput.value = getTodayStr();
+        saveNameInput.value = (state.data.meta && state.data.meta.topic) ? state.data.meta.topic : '';
+        saveModal.classList.remove('hidden');
+        setTimeout(function () { saveNameInput.focus(); }, 40);
+      });
+
+      document.getElementById('btnCloseSaveModal').addEventListener('click', closeSaveModal);
+      document.getElementById('btnCancelSave').addEventListener('click', closeSaveModal);
+      saveModal.addEventListener('click', function (e) {
+        if (e.target === saveModal) closeSaveModal();
+      });
+
+      document.getElementById('btnConfirmSave').addEventListener('click', function () {
+        if (!state.data) return;
+        var datePart = saveDateInput.value.trim() || getTodayStr();
+        var namePart = saveNameInput.value.trim();
+        var fullTitle = namePart ? (datePart + ' ' + namePart) : datePart;
+        saveEssay({
+          title: fullTitle,
+          date: datePart,
+          createdAt: Date.now(),
+          data: state.data
+        }).then(function () {
+          closeSaveModal();
+          showToast('已存檔至「我的作文庫」！');
+          renderArchiveList();
+        }).catch(function (err) {
+          showToast('存檔失敗：' + (err.message || '未知錯誤'));
+        });
+      });
+
+      // Archive open & two-click inline delete
+      document.getElementById('archiveList').addEventListener('click', function (e) {
+        var openBtn = e.target.closest('.archive-open-btn');
+        if (openBtn) {
+          var targetId = Number(openBtn.getAttribute('data-id'));
+          getAllEssays().then(function (items) {
+            for (var j = 0; j < items.length; j++) {
+              if (Number(items[j].id) === targetId && items[j].data) {
+                openStudyView(items[j].data);
+                showToast('已開啟：' + items[j].title);
+                break;
+              }
+            }
+          });
+          return;
+        }
+
+        var delBtn = e.target.closest('.archive-del-btn');
+        if (delBtn) {
+          var delId = Number(delBtn.getAttribute('data-id'));
+          if (delBtn.getAttribute('data-confirm') === 'true') {
+            deleteEssay(delId).then(function () {
+              showToast('已刪除該篇作文');
+              renderArchiveList();
+            });
+          } else {
+            delBtn.setAttribute('data-confirm', 'true');
+            delBtn.textContent = '確定刪除？';
+            delBtn.className = 'btn btn-sm btn-danger-solid archive-del-btn';
+            setTimeout(function () {
+              if (delBtn.parentNode && delBtn.getAttribute('data-confirm') === 'true') {
+                delBtn.setAttribute('data-confirm', 'false');
+                delBtn.textContent = '刪除';
+                delBtn.className = 'btn btn-sm btn-danger-soft archive-del-btn';
+              }
+            }, 3000);
+          }
+        }
+      });
+
+      // Main 4 tabs
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      for (var t = 0; t < tabBtns.length; t++) {
+        tabBtns[t].addEventListener('click', function () {
+          state.activeTab = this.getAttribute('data-tab');
+          renderActiveTab();
+        });
+      }
+
+      // Dynamic study view delegation
+      document.getElementById('tabContent').addEventListener('click', function (e) {
+        var pill = e.target.closest('.sentence-pill');
+        if (pill) {
+          state.sentenceIndex[pill.getAttribute('data-pkey')] = Number(pill.getAttribute('data-sidx'));
+          renderActiveTab();
+          return;
+        }
+
+        var nav = e.target.closest('.sentence-nav');
+        if (nav && !nav.disabled) {
+          var pk = nav.getAttribute('data-pkey');
+          state.sentenceIndex[pk] += Number(nav.getAttribute('data-dir'));
+          renderActiveTab();
+          return;
+        }
+
+        var toggle = e.target.closest('.toggle-btn');
+        if (toggle) {
+          var key = toggle.getAttribute('data-toggle');
+          state.showStructure[key] = !state.showStructure[key];
+          renderActiveTab();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
